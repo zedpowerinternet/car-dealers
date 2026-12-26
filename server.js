@@ -114,6 +114,31 @@ app.post('/api/inquiries', async (req, res) => {
   }
 });
 
+
+app.get('/api/reviews', async (req, res) => {
+  try {
+    const rows = await (await db.prepare('SELECT * FROM reviews ORDER BY id DESC')).all();
+    res.json(rows);
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.post('/api/subscribe', async (req, res) => {
+  const { email, country } = req.body;
+  if (!email) return res.status(400).json({ error: 'Email required' });
+  try {
+    const ins = await db.prepare('INSERT OR IGNORE INTO subscribers (email, country, created_at) VALUES (?, ?, ?)');
+    await ins.run([email, country || 'Uganda', new Date().toISOString()]);
+    res.json({ ok: true });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.get('/api/admin/subscribers', requireAdmin, async (req, res) => {
+  try {
+    const rows = await (await db.prepare('SELECT * FROM subscribers ORDER BY id DESC')).all();
+    res.json(rows);
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
 // --- Admin ---
 app.get('/api/admin/inquiries', requireAdmin, async (req, res) => {
   try {

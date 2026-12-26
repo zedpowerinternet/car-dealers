@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us – Uganda Car Deals</title>
+  <style>
+    :root { --bg:#f5f5f7; --card:#fff; --red:#e60012; --dark:#1e293b; --text:#111827; --muted:#6b7280; --border:#e5e7eb; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); padding-bottom:70px; }
+    header { background:#fff; border-bottom:3px solid var(--red); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:20; }
+    .back { color:var(--dark); text-decoration:none; font-weight:700; font-size:0.88rem; }
+    .container { max-width:720px; margin:0 auto; padding:14px; }
+    h1 { font-size:1.3rem; color:var(--dark); margin-bottom:8px; }
+    .card { background:var(--card); border-radius:12px; border:1px solid var(--border); padding:16px; margin-bottom:14px; }
+    .card h2 { font-size:1.05rem; color:var(--red); margin-bottom:8px; }
+    .card p, .card li { font-size:0.87rem; color:#374151; line-height:1.6; }
+    .card ul { padding-left:18px; margin-top:6px; }
+    .stats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:14px; }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:10px; padding:12px; text-align:center; }
+    .stat strong { display:block; font-size:1.15rem; color:var(--red); }
+    .stat span { font-size:0.7rem; color:var(--muted); text-transform:uppercase; }
+    .highlight { background:#fff1f2; border-left:4px solid var(--red); padding:12px; border-radius:8px; font-size:0.85rem; margin-top:10px; }
+    .btn { display:block; text-align:center; background:var(--red); color:#fff; text-decoration:none; padding:12px; border-radius:24px; font-weight:800; margin-top:10px; }
+    .bottom-nav { position:fixed; bottom:0; left:0; right:0; background:var(--dark); color:#fff; display:flex; justify-content:space-around; padding:8px 0; z-index:20; }
+    .nav-item { color:#cbd5e1; text-decoration:none; font-size:0.68rem; display:flex; flex-direction:column; align-items:center; gap:2px; }
+    .nav-item.active { color:#fff; }
+    .nav-item span { font-size:1.05rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back" href="/">← Home</a>
+    <strong>About Us</strong>
+    <span></span>
+  </header>
+
+  <div class="container">
+    <h1>About Uganda Car Deals</h1>
+
+    <div class="stats">
+      <div class="stat"><strong>24+</strong><span>Verified Stock</span></div>
+      <div class="stat"><strong>7</strong><span>Import Countries</span></div>
+      <div class="stat"><strong>100%</strong><span>Transparent</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Who We Are</h2>
+      <p>Uganda Car Deals is a Kampala-based vehicle import and car bond dealer connecting Ugandan buyers with quality used Japanese, Korean, and European vehicles. We help individuals, families, and businesses find reliable cars at transparent prices in both USD and UGX.</p>
+      <div class="highlight">We make importing and buying a car simple — from Stock ID verification to URA duty clearance and delivery to your doorstep.</div>
+    </div>
+
+    <div class="card">
+      <h2>Our Mission</h2>
+      <p>To make quality vehicle ownership accessible and transparent for every Ugandan by offering verified stock, honest pricing (Duty Paid & CIF), and reliable customer support from inquiry to delivery.</p>
+    </div>
+
+    <div class="card">
+      <h2>Our Vision</h2>
+      <p>To become Uganda’s most trusted online car dealership and import partner — known for transparent Stock IDs, fair pricing, and excellent after-sale support across East Africa.</p>
+    </div>
+
+    <div class="card">
+      <h2>Why Choose Us</h2>
+      <ul>
+        <li><strong>Clear Duty Status:</strong> Every car clearly shows whether it is <strong>Duty Paid</strong> or <strong>CIF</strong>, so there are no surprise URA charges.</li>
+        <li><strong>Dual Pricing:</strong> All vehicles are priced in both <strong>USD</strong> and approximate <strong>UGX</strong> for easy budgeting.</li>
+        <li><strong>Verified Stock IDs:</strong> Each car has a unique Stock ID you can reference on WhatsApp for fast tracking.</li>
+        <li><strong>Direct WhatsApp Support:</strong> Chat directly with our team on <strong>+256769634226</strong> before and after purchase.</li>
+        <li><strong>Flexible Ordering:</strong> Pay via Mobile Money (MTN/Airtel), bank transfer, or deposit for direct Japan/UAE import.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Our Kampala Office</h2>
+      <p>📍 Kampala, Uganda<br>📞 Phone / WhatsApp: <strong>+256769634226</strong><br>🕒 Mon – Sat: 8:00 AM – 6:00 PM</p>
+      <a class="btn" href="/cars.html">Browse Our Cars</a>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <a class="nav-item" href="/"><span>🏠</span>Home</a>
+    <a class="nav-item" href="/cars.html"><span>🚗</span>Find Cars</a>
+    <a class="nav-item" href="/how-to-buy.html"><span>📋</span>How to Buy</a>
+    <a class="nav-item" href="/admin.html"><span>⚙️</span>Admin</a>
+  </div>
+</body>
+</html>

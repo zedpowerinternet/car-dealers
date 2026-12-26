@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us – Uganda Car Deals</title>
+  <style>
+    :root { --bg:#f5f5f7; --card:#fff; --red:#e60012; --dark:#1e293b; --text:#111827; --muted:#6b7280; --border:#e5e7eb; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); padding-bottom:70px; }
+    header { background:#fff; border-bottom:3px solid var(--red); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:20; }
+    .back { color:var(--dark); text-decoration:none; font-weight:700; font-size:0.88rem; }
+    .container { max-width:720px; margin:0 auto; padding:14px; }
+    h1 { font-size:1.3rem; color:var(--dark); margin-bottom:6px; }
+    .sub { font-size:0.85rem; color:var(--muted); margin-bottom:14px; }
+    .card { background:var(--card); border-radius:12px; border:1px solid var(--border); padding:16px; margin-bottom:14px; }
+    label { display:block; font-size:0.75rem; font-weight:700; margin:8px 0 3px; color:var(--dark); }
+    input, select, textarea { width:100%; padding:10px; border:1px solid var(--border); border-radius:8px; font-size:0.86rem; background:#fff; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .radio-row { display:flex; gap:14px; font-size:0.82rem; margin-top:4px; }
+    .radio-row label { display:flex; align-items:center; gap:5px; font-weight:500; margin:0; }
+    .btn { width:100%; background:var(--red); color:#fff; border:none; padding:13px; border-radius:24px; font-weight:800; font-size:0.92rem; cursor:pointer; margin-top:12px; }
+    .wa-btn { width:100%; background:#25D366; color:#fff; border:none; padding:13px; border-radius:24px; font-weight:800; font-size:0.92rem; cursor:pointer; margin-top:8px; }
+    .office-box { background:#fff1f2; border-left:4px solid var(--red); padding:12px; border-radius:8px; font-size:0.84rem; line-height:1.6; margin-bottom:14px; }
+    .bottom-nav { position:fixed; bottom:0; left:0; right:0; background:var(--dark); color:#fff; display:flex; justify-content:space-around; padding:8px 0; z-index:20; }
+    .nav-item { color:#cbd5e1; text-decoration:none; font-size:0.68rem; display:flex; flex-direction:column; align-items:center; gap:2px; }
+    .nav-item.active { color:#fff; }
+    .nav-item span { font-size:1.05rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back" href="/">← Home</a>
+    <strong>Contact Us</strong>
+    <span></span>
+  </header>
+
+  <div class="container">
+    <h1>Get in Touch</h1>
+    <p class="sub">Ask a question, request a car, or book a bond viewing appointment.</p>
+
+    <div class="office-box">
+      📍 <strong>Kampala Office:</strong> Uganda Car Deals, Kampala<br>
+      📞 <strong>Phone / WhatsApp:</strong> +256769634226<br>
+      🕒 <strong>Hours:</strong> Mon – Sat, 8:00 AM – 6:00 PM
+    </div>
+
+    <div class="card">
+      <label>Subject *</label>
+      <select id="cSubject">
+        <option value="General Inquiry">General Inquiry</option>
+        <option value="Request a Car">Request a Car</option>
+        <option value="Bond Viewing Appointment">Bond Viewing Appointment</option>
+        <option value="Duty / Clearance Question">Duty / Clearance Question</option>
+        <option value="Payment / Deposit">Payment / Deposit</option>
+      </select>
+
+      <div class="row">
+        <div>
+          <label>Country *</label>
+          <input id="cCountry" value="Uganda">
+        </div>
+        <div>
+          <label>Company Name (optional)</label>
+          <input id="cCompany" placeholder="Business / NGO name">
+        </div>
+      </div>
+
+      <label>Full Name *</label>
+      <input id="cName" placeholder="Enter your name">
+
+      <div class="row">
+        <div>
+          <label>Email *</label>
+          <input id="cEmail" type="email" placeholder="you@example.com">
+        </div>
+        <div>
+          <label>Confirm Email *</label>
+          <input id="cEmail2" type="email" placeholder="Re-enter email">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Phone Number *</label>
+          <input id="cPhone" placeholder="+256...">
+        </div>
+        <div>
+          <label>WhatsApp Number</label>
+          <input id="cWhatsApp" placeholder="+256...">
+        </div>
+      </div>
+
+      <label>Message *</label>
+      <textarea id="cMessage" rows="4" placeholder="Tell us which car, budget, or any question you have..."></textarea>
+
+      <label>Preferred method of contact *</label>
+      <div class="radio-row">
+        <label><input type="radio" name="pref" value="WhatsApp" checked> WhatsApp</label>
+        <label><input type="radio" name="pref" value="Phone"> Phone</label>
+        <label><input type="radio" name="pref" value="Email"> Email</label>
+      </div>
+
+      <button class="btn" onclick="submitContact()">Submit</button>
+      <button class="wa-btn" onclick="sendWhatsApp()">💬 Chat Now on WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <a class="nav-item" href="/"><span>🏠</span>Home</a>
+    <a class="nav-item" href="/cars.html"><span>🚗</span>Find Cars</a>
+    <a class="nav-item" href="/how-to-buy.html"><span>📋</span>How to Buy</a>
+    <a class="nav-item" href="/admin.html"><span>⚙️</span>Admin</a>
+  </div>
+
+  <script>
+    const WA_NUM = '256769634226';
+
+    async function submitContact() {
+      const subject = document.getElementById('cSubject').value;
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const email2 = document.getElementById('cEmail2').value.trim();
+      const phone = document.getElementById('cPhone').value.trim();
+      const whatsapp = document.getElementById('cWhatsApp').value.trim();
+      const message = document.getElementById('cMessage').value.trim();
+      const pref = document.querySelector('input[name="pref"]:checked').value;
+
+      if (!name || !phone || !email || !message) {
+        alert('Please fill in Name, Email, Phone, and Message');
+        return;
+      }
+      if (email !== email2) {
+        alert('Emails do not match');
+        return;
+      }
+
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          phone,
+          whatsapp,
+          subject,
+          message: `[Email: ${email} | Pref: ${pref}] ${message}`,
+          preferred_contact: pref
+        })
+      });
+      if (res.ok) {
+        alert('Message submitted! Our team will contact you soon.');
+        document.getElementById('cName').value = '';
+        document.getElementById('cEmail').value = '';
+        document.getElementById('cEmail2').value = '';
+        document.getElementById('cPhone').value = '';
+        document.getElementById('cWhatsApp').value = '';
+        document.getElementById('cMessage').value = '';
+      } else alert('Failed to submit');
+    }
+
+    function sendWhatsApp() {
+      const name = document.getElementById('cName').value.trim();
+      const msg = document.getElementById('cMessage').value.trim() || 'Hello, I would like to inquire about a car.';
+      window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent('Hello, I am ' + (name || 'a customer') + '. ' + msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>

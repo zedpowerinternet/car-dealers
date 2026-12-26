@@ -11,7 +11,7 @@
     header { background:#fff; border-bottom:3px solid var(--red); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:20; }
     .brand { font-weight:900; color:var(--red); font-size:1.15rem; }
     .brand span { display:block; font-size:0.62rem; color:var(--dark); font-weight:600; letter-spacing:0.5px; }
-    .top-icons { display:flex; gap:14px; font-size:0.72rem; color:var(--dark); text-align:center; }
+    .top-icons { display:flex; gap:12px; font-size:0.72rem; color:var(--dark); text-align:center; }
     .top-icons a { text-decoration:none; color:inherit; display:flex; flex-direction:column; align-items:center; }
     .hero { background:linear-gradient(135deg,#1e293b,#b91c1c); color:#fff; padding:24px 16px; text-align:center; }
     .hero h1 { font-size:1.35rem; margin-bottom:6px; }
@@ -39,20 +39,33 @@
     .price-row { display:flex; justify-content:space-between; align-items:baseline; }
     .price-usd { font-size:1.05rem; font-weight:900; color:var(--red); }
     .price-ugx { font-size:0.78rem; color:var(--dark); font-weight:700; }
+    .review-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:10px; }
+    .review-stars { color:#f59e0b; font-size:0.95rem; margin-bottom:4px; }
+    .review-text { font-size:0.83rem; color:#374151; font-style:italic; margin-bottom:6px; }
+    .review-author { font-size:0.75rem; font-weight:700; color:var(--dark); }
+    .mv-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; }
+    .mv-card h3 { font-size:0.95rem; color:var(--red); margin-bottom:6px; }
+    .mv-card p { font-size:0.83rem; color:#374151; line-height:1.5; }
     .news-card { background:#fff; border-radius:12px; overflow:hidden; border:1px solid var(--border); margin-bottom:12px; }
     .news-card img { width:100%; height:140px; object-fit:cover; }
     .news-body { padding:12px; }
     .news-cat { font-size:0.7rem; font-weight:800; color:var(--red); text-transform:uppercase; }
     .news-body h4 { font-size:0.92rem; margin:4px 0; }
     .news-body p { font-size:0.78rem; color:#4b5563; }
-    .inquiry-box input, .inquiry-box select, .inquiry-box textarea { width:100%; padding:10px; border:1px solid var(--border); border-radius:8px; font-size:0.85rem; margin-bottom:8px; background:#fff; }
+    .inquiry-box input, .inquiry-box textarea { width:100%; padding:10px; border:1px solid var(--border); border-radius:8px; font-size:0.85rem; margin-bottom:8px; background:#fff; }
     .btn { width:100%; background:var(--red); color:#fff; border:none; padding:12px; border-radius:24px; font-weight:800; cursor:pointer; }
     .wa-btn { width:100%; background:#25D366; color:#fff; border:none; padding:12px; border-radius:24px; font-weight:800; cursor:pointer; margin-top:8px; }
+    .newsletter-box { background:var(--dark); color:#fff; border-radius:12px; padding:16px; margin-top:18px; }
+    .newsletter-box h3 { font-size:1rem; margin-bottom:6px; }
+    .newsletter-box p { font-size:0.8rem; color:#cbd5e1; margin-bottom:10px; }
+    .newsletter-box input { width:100%; padding:10px; border-radius:8px; border:none; margin-bottom:8px; font-size:0.86rem; }
+    .newsletter-box button { width:100%; background:var(--red); color:#fff; border:none; padding:11px; border-radius:20px; font-weight:800; cursor:pointer; }
     .bottom-nav { position:fixed; bottom:0; left:0; right:0; background:var(--dark); color:#fff; display:flex; justify-content:space-around; padding:8px 0; z-index:20; }
     .nav-item { color:#cbd5e1; text-decoration:none; font-size:0.68rem; display:flex; flex-direction:column; align-items:center; gap:2px; }
     .nav-item.active { color:#fff; }
     .nav-item span { font-size:1.05rem; }
-    footer { background:var(--dark); color:#94a3b8; text-align:center; padding:16px; font-size:0.75rem; margin-top:20px; }
+    footer { background:var(--dark); color:#94a3b8; text-align:center; padding:18px 14px; font-size:0.78rem; margin-top:20px; }
+    footer a { color:#fff; text-decoration:none; margin:0 6px; }
   </style>
 </head>
 <body>
@@ -93,8 +106,25 @@
       <div class="browse-item" onclick="goPrice(20000,50000)"><strong>$20,000+</strong><span>Premium & heavy duty</span></div>
     </div>
 
+    <h2>Mission, Vision & Why Choose Us</h2>
+    <div class="mv-card">
+      <h3>Our Mission</h3>
+      <p>To make quality vehicle ownership accessible and transparent for every Ugandan with verified Stock IDs, honest pricing (Duty Paid & CIF), and reliable support from inquiry to delivery.</p>
+    </div>
+    <div class="mv-card">
+      <h3>Our Vision</h3>
+      <p>To become Uganda’s most trusted online car dealership and import partner across East Africa.</p>
+    </div>
+    <div class="mv-card">
+      <h3>Why Choose Uganda Car Deals</h3>
+      <p>✅ Clear Duty Paid / CIF status · ✅ Prices in both USD & UGX · ✅ Verified Stock IDs · ✅ Direct WhatsApp support (+256769634226) · ✅ Mobile Money & Bank payment options.</p>
+    </div>
+
     <h2>Featured & Available Stock</h2>
     <div id="carsList">Loading cars...</div>
+
+    <h2>What Our Customers Say</h2>
+    <div id="reviewsList">Loading reviews...</div>
 
     <h2>Car Import News & Tips</h2>
     <div id="newsList">Loading news...</div>
@@ -110,9 +140,24 @@
         <button class="wa-btn" onclick="openWhatsApp()">💬 Chat on WhatsApp (+256769634226)</button>
       </div>
     </div>
+
+    <div class="newsletter-box">
+      <h3>📩 Get New Arrivals & Special Offers</h3>
+      <p>Enter your email to receive updates on fresh stock, discounted cars, and import tips.</p>
+      <input id="subEmail" type="email" placeholder="Type your email address">
+      <button onclick="subscribeNewsletter()">Subscribe</button>
+    </div>
   </div>
 
-  <footer>Uganda Car Deals · Kampala · WhatsApp: +256769634226</footer>
+  <footer>
+    <div style="margin-bottom:8px;">
+      <a href="/about.html">About Us</a> ·
+      <a href="/faq.html">FAQ</a> ·
+      <a href="/contact.html">Contact</a> ·
+      <a href="/how-to-buy.html">How to Buy</a>
+    </div>
+    Uganda Car Deals · Kampala · WhatsApp: +256769634226
+  </footer>
 
   <div class="bottom-nav">
     <a class="nav-item active" href="/"><span>🏠</span>Home</a>
@@ -165,14 +210,31 @@
       window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent('Hello, I am ' + (name || 'a buyer') + '. ' + msg)}`, '_blank');
     }
 
+    async function subscribeNewsletter() {
+      const email = document.getElementById('subEmail').value.trim();
+      if (!email) { alert('Enter your email'); return; }
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, country: 'Uganda' })
+      });
+      if (res.ok) {
+        alert('Subscribed! You will receive new stock alerts.');
+        document.getElementById('subEmail').value = '';
+      } else alert('Subscription failed');
+    }
+
     async function init() {
-      const [cRes, nRes] = await Promise.all([fetch('/api/cars'), fetch('/api/news')]);
+      const [cRes, nRes, rRes] = await Promise.all([
+        fetch('/api/cars'),
+        fetch('/api/news'),
+        fetch('/api/reviews')
+      ]);
       allCars = await cRes.json();
       const news = await nRes.json();
+      const reviews = await rRes.json();
 
-      // Brand grid with live counts
-      const brands = {};
-      const bodies = {};
+      const brands = {}, bodies = {};
       allCars.forEach(c => {
         brands[c.make] = (brands[c.make] || 0) + 1;
         bodies[c.body_type] = (bodies[c.body_type] || 0) + 1;
@@ -204,6 +266,13 @@
           </div>
         </a>
       `).join('') + `<a href="/cars.html" style="display:block;text-align:center;background:#1e293b;color:#fff;padding:11px;border-radius:20px;text-decoration:none;font-weight:700;font-size:0.85rem;">View All Stock (${allCars.length} cars) →</a>`;
+
+      document.getElementById('reviewsList').innerHTML = reviews.map(r => `
+        <div class="review-card">
+          <div class="review-stars">${'★'.repeat(r.rating || 5)}${'☆'.repeat(5 - (r.rating || 5))}</div>
+          <div class="review-text">"${r.comment}"</div>
+          <div class="review-author">— ${r.customer_name}, ${r.location}</div>
+        </div>`).join('');
 
       document.getElementById('newsList').innerHTML = news.slice(0, 3).map(n => `
         <div class="news-card">

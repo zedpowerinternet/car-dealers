@@ -56,6 +56,21 @@ async function initDb() {
       preferred_contact TEXT DEFAULT 'WhatsApp',
       created_at TEXT
     )`,
+    
+    `CREATE TABLE IF NOT EXISTS subscribers (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      email TEXT UNIQUE,
+      country TEXT DEFAULT 'Uganda',
+      created_at TEXT
+    )`,
+    `CREATE TABLE IF NOT EXISTS reviews (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      customer_name TEXT,
+      location TEXT,
+      rating INTEGER DEFAULT 5,
+      comment TEXT,
+      created_at TEXT
+    )`,
     `CREATE TABLE IF NOT EXISTS admins (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       email TEXT UNIQUE,
@@ -125,5 +140,18 @@ async function initDb() {
     console.log('[seed] news inserted:', news.length);
   }
 }
+
+
+  const rCount = await (await db.prepare('SELECT COUNT(*) as c FROM reviews')).get();
+  if (rCount.c === 0) {
+    const reviews = [
+      ['Moses K.', 'Kampala', 5, 'Smooth process from WhatsApp inquiry to delivery. My Harrier arrived clean and duty paid. Highly recommended!'],
+      ['Aisha N.', 'Entebbe', 5, 'They helped me choose a fuel-efficient Noah for my family. Transparent pricing in both USD and UGX.'],
+      ['Patrick O.', 'Gulu', 4, 'Bought a Toyota Hilux for my construction business. Well-maintained truck and honest team.']
+    ];
+    const ins = await db.prepare('INSERT INTO reviews (customer_name, location, rating, comment, created_at) VALUES (?, ?, ?, ?, ?)');
+    for (const r of reviews) await ins.run([...r, new Date().toISOString()]);
+    console.log('[seed] reviews inserted:', reviews.length);
+  }
 
 module.exports = { db, initDb };
