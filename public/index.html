@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uganda Car Deals – Quality Japanese Used Cars</title>
+  <style>
+    :root { --bg:#f5f5f7; --card:#fff; --red:#e60012; --dark:#1e293b; --text:#111827; --muted:#6b7280; --border:#e5e7eb; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); padding-bottom:70px; }
+    header { background:#fff; border-bottom:3px solid var(--red); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:20; }
+    .brand { font-weight:900; color:var(--red); font-size:1.15rem; }
+    .brand span { display:block; font-size:0.62rem; color:var(--dark); font-weight:600; letter-spacing:0.5px; }
+    .top-icons { display:flex; gap:14px; font-size:0.72rem; color:var(--dark); text-align:center; }
+    .top-icons a { text-decoration:none; color:inherit; display:flex; flex-direction:column; align-items:center; }
+    .hero { background:linear-gradient(135deg,#1e293b,#b91c1c); color:#fff; padding:24px 16px; text-align:center; }
+    .hero h1 { font-size:1.35rem; margin-bottom:6px; }
+    .hero p { font-size:0.82rem; color:#fecaca; margin-bottom:12px; }
+    .hero-box { background:#facc15; color:#111; padding:10px 14px; border-radius:8px; font-size:0.8rem; font-weight:700; max-width:420px; margin:0 auto; text-align:left; }
+    .container { max-width:720px; margin:0 auto; padding:14px; }
+    .search-bar { display:flex; background:#fff; border:1px solid var(--border); border-radius:8px; overflow:hidden; margin:12px 0; }
+    .search-bar input { border:none; outline:none; flex:1; padding:11px 12px; font-size:0.9rem; }
+    .search-bar button { background:var(--red); color:#fff; border:none; padding:0 16px; font-weight:800; cursor:pointer; }
+    .red-head { background:var(--red); color:#fff; padding:9px 12px; font-weight:800; font-size:0.88rem; border-radius:8px 8px 0 0; margin-top:16px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; background:#fff; border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; padding:10px; }
+    .browse-item { border:1px solid var(--border); border-radius:8px; padding:10px; font-size:0.82rem; cursor:pointer; display:flex; flex-direction:column; gap:2px; background:#fff; }
+    .browse-item strong { color:var(--dark); }
+    .browse-item span { color:var(--muted); font-size:0.72rem; }
+    h2 { font-size:1.05rem; margin:18px 0 10px; color:var(--dark); }
+    .car-card { background:#fff; border-radius:12px; overflow:hidden; border:1px solid var(--border); margin-bottom:14px; text-decoration:none; color:inherit; display:block; }
+    .car-img { width:100%; height:190px; object-fit:cover; display:block; }
+    .car-body { padding:12px; }
+    .badges { display:flex; gap:6px; margin-bottom:6px; flex-wrap:wrap; }
+    .badge { font-size:0.68rem; font-weight:800; padding:2px 7px; border-radius:4px; background:#fee2e2; color:#b91c1c; }
+    .badge.duty { background:#dcfce7; color:#166534; }
+    .badge.cif { background:#fef3c7; color:#92400e; }
+    .car-title { font-weight:800; font-size:0.98rem; margin-bottom:4px; }
+    .car-specs { font-size:0.76rem; color:var(--muted); margin-bottom:8px; }
+    .price-row { display:flex; justify-content:space-between; align-items:baseline; }
+    .price-usd { font-size:1.05rem; font-weight:900; color:var(--red); }
+    .price-ugx { font-size:0.78rem; color:var(--dark); font-weight:700; }
+    .news-card { background:#fff; border-radius:12px; overflow:hidden; border:1px solid var(--border); margin-bottom:12px; }
+    .news-card img { width:100%; height:140px; object-fit:cover; }
+    .news-body { padding:12px; }
+    .news-cat { font-size:0.7rem; font-weight:800; color:var(--red); text-transform:uppercase; }
+    .news-body h4 { font-size:0.92rem; margin:4px 0; }
+    .news-body p { font-size:0.78rem; color:#4b5563; }
+    .inquiry-box input, .inquiry-box select, .inquiry-box textarea { width:100%; padding:10px; border:1px solid var(--border); border-radius:8px; font-size:0.85rem; margin-bottom:8px; background:#fff; }
+    .btn { width:100%; background:var(--red); color:#fff; border:none; padding:12px; border-radius:24px; font-weight:800; cursor:pointer; }
+    .wa-btn { width:100%; background:#25D366; color:#fff; border:none; padding:12px; border-radius:24px; font-weight:800; cursor:pointer; margin-top:8px; }
+    .bottom-nav { position:fixed; bottom:0; left:0; right:0; background:var(--dark); color:#fff; display:flex; justify-content:space-around; padding:8px 0; z-index:20; }
+    .nav-item { color:#cbd5e1; text-decoration:none; font-size:0.68rem; display:flex; flex-direction:column; align-items:center; gap:2px; }
+    .nav-item.active { color:#fff; }
+    .nav-item span { font-size:1.05rem; }
+    footer { background:var(--dark); color:#94a3b8; text-align:center; padding:16px; font-size:0.75rem; margin-top:20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">UgandaCarDeals<span>GLOBAL CAR EXPORTER · KAMPALA</span></div>
+    <div class="top-icons">
+      <a href="/cars.html">🔍<span>Cars</span></a>
+      <a href="/admin.html">🔑<span>Admin</span></a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>Quality Japanese Used Cars – Delivered to Uganda</h1>
+    <p>Duty Paid & CIF options · Kampala bonds & direct import · Verified Stock IDs</p>
+    <div class="hero-box">
+      📍 Visit our Kampala Office · 📞 +256 769 634 226<br>
+      Browse stock online and order via WhatsApp or Mobile Money.
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="search-bar">
+      <input id="searchInput" placeholder="Search by Stock ID, Make or Model...">
+      <button onclick="goSearch()">🔍</button>
+    </div>
+
+    <div class="red-head">Browse By Car Brand</div>
+    <div class="grid-2" id="brandGrid"></div>
+
+    <div class="red-head">Browse By Body Type</div>
+    <div class="grid-2" id="bodyGrid"></div>
+
+    <div class="red-head">Browse By Price (USD)</div>
+    <div class="grid-2">
+      <div class="browse-item" onclick="goPrice(0,8000)"><strong>Under $8,000</strong><span>Budget & compact cars</span></div>
+      <div class="browse-item" onclick="goPrice(8000,13000)"><strong>$8,000 – $13,000</strong><span>Family SUVs & vans</span></div>
+      <div class="browse-item" onclick="goPrice(13000,20000)"><strong>$13,000 – $20,000</strong><span>Prado, Harrier, Hilux</span></div>
+      <div class="browse-item" onclick="goPrice(20000,50000)"><strong>$20,000+</strong><span>Premium & heavy duty</span></div>
+    </div>
+
+    <h2>Featured & Available Stock</h2>
+    <div id="carsList">Loading cars...</div>
+
+    <h2>Car Import News & Tips</h2>
+    <div id="newsList">Loading news...</div>
+
+    <h2>Contact / Request a Car</h2>
+    <div class="news-card" style="padding:14px;">
+      <div class="inquiry-box">
+        <input id="inqName" placeholder="Your Name *">
+        <input id="inqPhone" placeholder="Phone Number *">
+        <input id="inqSubject" placeholder="Subject (e.g. Request Toyota Prado)">
+        <textarea id="inqMsg" rows="3" placeholder="Tell us the car you want, budget, or any question..."></textarea>
+        <button class="btn" onclick="sendInquiry()">Submit Inquiry</button>
+        <button class="wa-btn" onclick="openWhatsApp()">💬 Chat on WhatsApp (+256769634226)</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>Uganda Car Deals · Kampala · WhatsApp: +256769634226</footer>
+
+  <div class="bottom-nav">
+    <a class="nav-item active" href="/"><span>🏠</span>Home</a>
+    <a class="nav-item" href="/cars.html"><span>🚗</span>Find Cars</a>
+    <a class="nav-item" href="/how-to-buy.html"><span>📋</span>How to Buy</a>
+    <a class="nav-item" href="/admin.html"><span>⚙️</span>Admin</a>
+  </div>
+
+  <script>
+    const WA_NUM = '256769634226';
+    let allCars = [];
+
+    function goSearch() {
+      const q = document.getElementById('searchInput').value.trim();
+      window.location.href = '/cars.html' + (q ? '?search=' + encodeURIComponent(q) : '');
+    }
+    function goPrice(min, max) {
+      window.location.href = `/cars.html?min_price=${min}&max_price=${max}`;
+    }
+    function goBrand(b) {
+      window.location.href = `/cars.html?make=${encodeURIComponent(b)}`;
+    }
+    function goBody(b) {
+      window.location.href = `/cars.html?body_type=${encodeURIComponent(b)}`;
+    }
+
+    async function sendInquiry() {
+      const name = document.getElementById('inqName').value.trim();
+      const phone = document.getElementById('inqPhone').value.trim();
+      const subject = document.getElementById('inqSubject').value.trim() || 'Car Request';
+      const message = document.getElementById('inqMsg').value.trim();
+      if (!name || !phone) { alert('Please enter your name and phone'); return; }
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, phone, subject, message, preferred_contact: 'WhatsApp' })
+      });
+      if (res.ok) {
+        alert('Inquiry sent! We will contact you shortly.');
+        document.getElementById('inqName').value = '';
+        document.getElementById('inqPhone').value = '';
+        document.getElementById('inqSubject').value = '';
+        document.getElementById('inqMsg').value = '';
+      } else alert('Failed');
+    }
+
+    function openWhatsApp() {
+      const name = document.getElementById('inqName').value.trim();
+      const msg = document.getElementById('inqMsg').value.trim() || 'Hello, I am looking for a used car in Uganda.';
+      window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent('Hello, I am ' + (name || 'a buyer') + '. ' + msg)}`, '_blank');
+    }
+
+    async function init() {
+      const [cRes, nRes] = await Promise.all([fetch('/api/cars'), fetch('/api/news')]);
+      allCars = await cRes.json();
+      const news = await nRes.json();
+
+      // Brand grid with live counts
+      const brands = {};
+      const bodies = {};
+      allCars.forEach(c => {
+        brands[c.make] = (brands[c.make] || 0) + 1;
+        bodies[c.body_type] = (bodies[c.body_type] || 0) + 1;
+      });
+
+      document.getElementById('brandGrid').innerHTML = Object.entries(brands).map(([b, cnt]) =>
+        `<div class="browse-item" onclick="goBrand('${b}')"><strong>${b}</strong><span>${cnt} cars available</span></div>`
+      ).join('');
+
+      document.getElementById('bodyGrid').innerHTML = Object.entries(bodies).map(([b, cnt]) =>
+        `<div class="browse-item" onclick="goBody('${b}')"><strong>${b}</strong><span>${cnt} cars available</span></div>`
+      ).join('');
+
+      document.getElementById('carsList').innerHTML = allCars.slice(0, 6).map(c => `
+        <a class="car-card" href="/car.html?id=${c.id}">
+          <img class="car-img" src="${c.image_url}" alt="">
+          <div class="car-body">
+            <div class="badges">
+              ${c.badge ? `<span class="badge">${c.badge}</span>` : ''}
+              <span class="badge ${c.duty_status === 'Duty Paid' ? 'duty' : 'cif'}">${c.duty_status}</span>
+              <span class="badge" style="background:#e0f2fe;color:#0369a1;">Stock: ${c.stock_id}</span>
+            </div>
+            <div class="car-title">${c.year} ${c.make} ${c.model}</div>
+            <div class="car-specs">${c.mileage_km.toLocaleString()} km · ${c.fuel} · ${c.transmission} · ${c.drive} · ${c.body_type}</div>
+            <div class="price-row">
+              <span class="price-usd">$${Number(c.price_usd).toLocaleString()}</span>
+              <span class="price-ugx">≈ UGX ${Number(c.price_ugx).toLocaleString()}</span>
+            </div>
+          </div>
+        </a>
+      `).join('') + `<a href="/cars.html" style="display:block;text-align:center;background:#1e293b;color:#fff;padding:11px;border-radius:20px;text-decoration:none;font-weight:700;font-size:0.85rem;">View All Stock (${allCars.length} cars) →</a>`;
+
+      document.getElementById('newsList').innerHTML = news.slice(0, 3).map(n => `
+        <div class="news-card">
+          ${n.image_url ? `<img src="${n.image_url}" alt="">` : ''}
+          <div class="news-body">
+            <div class="news-cat">${n.category}</div>
+            <h4>${n.title}</h4>
+            <p>${n.excerpt}</p>
+          </div>
+        </div>`).join('');
+    }
+    init();
+  </script>
+</body>
+</html>

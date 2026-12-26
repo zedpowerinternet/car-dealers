@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Details – Uganda Car Deals</title>
+  <style>
+    :root { --bg:#f5f5f7; --card:#fff; --red:#e60012; --dark:#1e293b; --text:#111827; --muted:#6b7280; --border:#e5e7eb; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); padding-bottom:70px; }
+    header { background:#fff; border-bottom:3px solid var(--red); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:20; }
+    .back { color:var(--dark); text-decoration:none; font-weight:700; font-size:0.88rem; }
+    .container { max-width:720px; margin:0 auto; padding:14px; }
+    .card { background:var(--card); border-radius:12px; border:1px solid var(--border); overflow:hidden; margin-bottom:14px; }
+    .car-img { width:100%; height:230px; object-fit:cover; display:block; }
+    .body-pad { padding:14px; }
+    .badge { display:inline-block; font-size:0.7rem; font-weight:800; padding:3px 8px; border-radius:4px; margin-right:6px; margin-bottom:6px; }
+    h1 { font-size:1.25rem; margin:6px 0; }
+    .stock { font-size:0.8rem; color:var(--muted); margin-bottom:8px; }
+    .price-box { background:#fff1f2; border:1px solid #fecdd3; border-radius:10px; padding:12px; margin:10px 0; display:flex; justify-content:space-between; align-items:center; }
+    .price-usd { font-size:1.35rem; font-weight:900; color:var(--red); }
+    .price-ugx { font-size:0.88rem; font-weight:700; color:var(--dark); }
+    .specs-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0; font-size:0.82rem; }
+    .spec { background:#f9fafb; border:1px solid var(--border); border-radius:8px; padding:8px; }
+    .spec span { display:block; font-size:0.68rem; color:var(--muted); text-transform:uppercase; }
+    .spec strong { color:var(--dark); }
+    .desc { font-size:0.86rem; color:#374151; line-height:1.5; margin-top:10px; }
+    .btn-wa { width:100%; background:#25D366; color:#fff; border:none; padding:13px; border-radius:24px; font-weight:800; font-size:0.95rem; cursor:pointer; margin-bottom:8px; }
+    .btn-inq { width:100%; background:var(--red); color:#fff; border:none; padding:13px; border-radius:24px; font-weight:800; font-size:0.95rem; cursor:pointer; }
+    input, textarea { width:100%; padding:10px; border:1px solid var(--border); border-radius:8px; font-size:0.86rem; margin-bottom:8px; background:#fff; }
+    h2 { font-size:1rem; margin-bottom:10px; color:var(--dark); }
+    .related-item { display:flex; gap:10px; padding:8px 0; border-bottom:1px solid var(--border); text-decoration:none; color:inherit; font-size:0.84rem; }
+    .related-item:last-child { border-bottom:none; }
+    .related-item img { width:85px; height:65px; object-fit:cover; border-radius:6px; }
+    .bottom-nav { position:fixed; bottom:0; left:0; right:0; background:var(--dark); color:#fff; display:flex; justify-content:space-around; padding:8px 0; z-index:20; }
+    .nav-item { color:#cbd5e1; text-decoration:none; font-size:0.68rem; display:flex; flex-direction:column; align-items:center; gap:2px; }
+    .nav-item.active { color:#fff; }
+    .nav-item span { font-size:1.05rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back" href="/cars.html">← All Stock</a>
+    <strong>Car Details</strong>
+    <a href="/admin.html" style="font-size:0.8rem;color:var(--dark);text-decoration:none;">Admin</a>
+  </header>
+  <div class="container" id="app">Loading car...</div>
+
+  <div class="bottom-nav">
+    <a class="nav-item" href="/"><span>🏠</span>Home</a>
+    <a class="nav-item active" href="/cars.html"><span>🚗</span>Find Cars</a>
+    <a class="nav-item" href="/how-to-buy.html"><span>📋</span>How to Buy</a>
+    <a class="nav-item" href="/admin.html"><span>⚙️</span>Admin</a>
+  </div>
+
+  <script>
+    const WA_NUM = '256769634226';
+    let car = null;
+
+    function inquireWhatsApp() {
+      const text = `Hello Uganda Car Deals, I am interested in Stock ${car.stock_id}: ${car.year} ${car.make} ${car.model} ($${Number(car.price_usd).toLocaleString()}). Please share more details.`;
+      window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    async function submitInquiry() {
+      const name = document.getElementById('iName').value.trim();
+      const phone = document.getElementById('iPhone').value.trim();
+      const message = document.getElementById('iMsg').value.trim();
+      if (!name || !phone) { alert('Please enter your name and phone'); return; }
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name, phone,
+          subject: `Inquiry for Stock ${car.stock_id}`,
+          car_stock_id: car.stock_id,
+          message,
+          preferred_contact: 'WhatsApp'
+        })
+      });
+      if (res.ok) {
+        alert('Inquiry sent! We will get back to you.');
+        document.getElementById('iName').value = '';
+        document.getElementById('iPhone').value = '';
+        document.getElementById('iMsg').value = '';
+      } else alert('Failed');
+    }
+
+    async function init() {
+      const id = new URLSearchParams(window.location.search).get('id');
+      const app = document.getElementById('app');
+      if (!id) { app.innerHTML = '<p style="padding:20px;">No car ID provided.</p>'; return; }
+
+      const res = await fetch(`/api/cars/${encodeURIComponent(id)}`);
+      if (!res.ok) { app.innerHTML = '<p style="padding:20px;">Car not found.</p>'; return; }
+      car = await res.json();
+
+      app.innerHTML = `
+        <div class="card">
+          <img class="car-img" src="${car.image_url}" alt="">
+          <div class="body-pad">
+            <div>
+              ${car.badge ? `<span class="badge" style="background:#fee2e2;color:#b91c1c;">${car.badge}</span>` : ''}
+              <span class="badge" style="${car.duty_status === 'Duty Paid' ? 'background:#dcfce7;color:#166534;' : 'background:#fef3c7;color:#92400e;'}">${car.duty_status}</span>
+              <span class="badge" style="background:#e0f2fe;color:#0369a1;">Stock ID: ${car.stock_id}</span>
+            </div>
+            <h1>${car.year} ${car.make} ${car.model}</h1>
+            <div class="stock">Location: ${car.location} · ${car.views || 0} views</div>
+
+            <div class="price-box">
+              <div>
+                <div class="price-usd">$${Number(car.price_usd).toLocaleString()}</div>
+                <div class="price-ugx">≈ UGX ${Number(car.price_ugx).toLocaleString()}</div>
+              </div>
+              <div style="font-size:0.72rem;color:#7f1d1d;text-align:right;">${car.duty_status}<br>Contact for freight</div>
+            </div>
+
+            <div class="specs-grid">
+              <div class="spec"><span>Body Type</span><strong>${car.body_type}</strong></div>
+              <div class="spec"><span>Fuel</span><strong>${car.fuel}</strong></div>
+              <div class="spec"><span>Transmission</span><strong>${car.transmission}</strong></div>
+              <div class="spec"><span>Drive</span><strong>${car.drive}</strong></div>
+              <div class="spec"><span>Mileage</span><strong>${Number(car.mileage_km).toLocaleString()} km</strong></div>
+              <div class="spec"><span>Engine</span><strong>${car.engine_cc} cc</strong></div>
+              <div class="spec"><span>Steering</span><strong>${car.steering}</strong></div>
+              <div class="spec"><span>Year</span><strong>${car.year}</strong></div>
+            </div>
+
+            <div class="desc">${car.description || ''}</div>
+
+            <div style="margin-top:14px;">
+              <button class="btn-wa" onclick="inquireWhatsApp()">💬 Order / Inquire on WhatsApp</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card body-pad">
+          <h2>Request an Estimate / Ask a Question</h2>
+          <input id="iName" placeholder="Your Name *">
+          <input id="iPhone" placeholder="Phone Number *">
+          <textarea id="iMsg" rows="2" placeholder="Message (e.g. landed cost, viewing appointment, reserve this car...)"></textarea>
+          <button class="btn-inq" onclick="submitInquiry()">Submit Inquiry</button>
+        </div>
+
+        ${car.related && car.related.length ? `
+          <div class="card body-pad">
+            <h2>More ${car.make} Cars</h2>
+            ${car.related.map(r => `
+              <a class="related-item" href="/car.html?id=${r.id}">
+                <img src="${r.image_url}" alt="">
+                <div>
+                  <strong>${r.year} ${r.make} ${r.model}</strong><br>
+                  <span style="color:var(--red);font-weight:800;">$${Number(r.price_usd).toLocaleString()}</span>
+                  <span style="color:#666;font-size:0.76rem;"> ≈ UGX ${Number(r.price_ugx).toLocaleString()}</span>
+                </div>
+              </a>`).join('')}
+          </div>` : ''}
+      `;
+    }
+    init();
+  </script>
+</body>
+</html>

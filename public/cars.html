@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Cars – Uganda Car Deals</title>
+  <style>
+    :root { --bg:#f5f5f7; --card:#fff; --red:#e60012; --dark:#1e293b; --text:#111827; --muted:#6b7280; --border:#e5e7eb; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); padding-bottom:70px; }
+    header { background:#fff; border-bottom:3px solid var(--red); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:20; }
+    .brand { font-weight:900; color:var(--red); font-size:1.1rem; text-decoration:none; }
+    .brand span { display:block; font-size:0.6rem; color:var(--dark); font-weight:600; }
+    .container { max-width:720px; margin:0 auto; padding:14px; }
+    h1 { font-size:1.25rem; margin-bottom:10px; }
+    .filter-card { background:#fff; border-radius:12px; border:1px solid var(--border); padding:14px; margin-bottom:14px; }
+    label { display:block; font-size:0.75rem; font-weight:700; margin:8px 0 3px; color:var(--dark); }
+    input, select { width:100%; padding:9px; border:1px solid var(--border); border-radius:8px; font-size:0.85rem; background:#fff; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .filter-actions { display:flex; gap:8px; margin-top:12px; }
+    .btn-clear { flex:1; background:#fff; border:1px solid var(--border); padding:10px; border-radius:20px; font-weight:700; cursor:pointer; }
+    .btn-search { flex:1; background:var(--red); color:#fff; border:none; padding:10px; border-radius:20px; font-weight:800; cursor:pointer; }
+    .results-bar { font-size:0.82rem; color:var(--muted); margin-bottom:10px; font-weight:600; }
+    .car-card { background:#fff; border-radius:12px; overflow:hidden; border:1px solid var(--border); margin-bottom:12px; text-decoration:none; color:inherit; display:flex; gap:10px; padding:10px; }
+    .car-card img { width:125px; height:95px; object-fit:cover; border-radius:8px; flex-shrink:0; }
+    .car-info { flex:1; min-width:0; }
+    .badge { display:inline-block; font-size:0.65rem; font-weight:800; padding:2px 6px; border-radius:4px; background:#fee2e2; color:#b91c1c; margin-right:4px; }
+    .car-title { font-weight:800; font-size:0.9rem; margin:3px 0; }
+    .car-specs { font-size:0.72rem; color:var(--muted); margin-bottom:4px; }
+    .price-usd { font-weight:900; color:var(--red); font-size:0.95rem; }
+    .price-ugx { font-size:0.74rem; color:var(--dark); font-weight:700; margin-left:6px; }
+    .bottom-nav { position:fixed; bottom:0; left:0; right:0; background:var(--dark); color:#fff; display:flex; justify-content:space-around; padding:8px 0; z-index:20; }
+    .nav-item { color:#cbd5e1; text-decoration:none; font-size:0.68rem; display:flex; flex-direction:column; align-items:center; gap:2px; }
+    .nav-item.active { color:#fff; }
+    .nav-item span { font-size:1.05rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">UgandaCarDeals<span>FIND CARS</span></a>
+    <a href="/admin.html" style="font-size:0.8rem;color:var(--dark);text-decoration:none;">Admin</a>
+  </header>
+
+  <div class="container">
+    <h1>Find Cars</h1>
+
+    <div class="filter-card">
+      <label>Keyword / Stock ID</label>
+      <input id="fSearch" placeholder="e.g. SBT-101, Prado, Toyota">
+      <div class="row">
+        <div>
+          <label>Make</label>
+          <select id="fMake"><option value="">All Makes</option></select>
+        </div>
+        <div>
+          <label>Body Type</label>
+          <select id="fBody"><option value="">All Body Types</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Min Price ($)</label>
+          <input id="fMinPrice" type="number" placeholder="Min USD">
+        </div>
+        <div>
+          <label>Max Price ($)</label>
+          <input id="fMaxPrice" type="number" placeholder="Max USD">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Fuel</label>
+          <select id="fFuel"><option value="">Any</option><option>Petrol</option><option>Diesel</option><option>Hybrid</option></select>
+        </div>
+        <div>
+          <label>Duty Status</label>
+          <select id="fDuty"><option value="">Any</option><option>Duty Paid</option><option>CIF</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Min Year</label>
+          <input id="fMinYear" type="number" placeholder="e.g. 2015">
+        </div>
+        <div>
+          <label>Max Mileage (km)</label>
+          <input id="fMaxMileage" type="number" placeholder="e.g. 100000">
+        </div>
+      </div>
+      <div class="filter-actions">
+        <button class="btn-clear" onclick="clearFilters()">↻ Clear All</button>
+        <button class="btn-search" onclick="searchCars()">🔍 Search</button>
+      </div>
+    </div>
+
+    <div class="results-bar" id="resultsBar">Loading...</div>
+    <div id="carsResults"></div>
+  </div>
+
+  <div class="bottom-nav">
+    <a class="nav-item" href="/"><span>🏠</span>Home</a>
+    <a class="nav-item active" href="/cars.html"><span>🚗</span>Find Cars</a>
+    <a class="nav-item" href="/how-to-buy.html"><span>📋</span>How to Buy</a>
+    <a class="nav-item" href="/admin.html"><span>⚙️</span>Admin</a>
+  </div>
+
+  <script>
+    let allCars = [];
+
+    function clearFilters() {
+      ['fSearch','fMinPrice','fMaxPrice','fMinYear','fMaxMileage'].forEach(id => document.getElementById(id).value = '');
+      ['fMake','fBody','fFuel','fDuty'].forEach(id => document.getElementById(id).value = '');
+      searchCars();
+    }
+
+    function searchCars() {
+      const params = new URLSearchParams();
+      const map = {
+        search: 'fSearch', make: 'fMake', body_type: 'fBody',
+        min_price: 'fMinPrice', max_price: 'fMaxPrice', fuel: 'fFuel',
+        duty_status: 'fDuty', min_year: 'fMinYear', max_mileage: 'fMaxMileage'
+      };
+      for (const [k, id] of Object.entries(map)) {
+        const v = document.getElementById(id)?.value.trim();
+        if (v) params.set(k, v);
+      }
+      window.history.replaceState(null, '', '?' + params.toString());
+      fetchCars(params);
+    }
+
+    async function fetchCars(params) {
+      const res = await fetch('/api/cars?' + params.toString());
+      const list = await res.json();
+      document.getElementById('resultsBar').textContent = `${list.length} car${list.length === 1 ? '' : 's'} found`;
+
+      document.getElementById('carsResults').innerHTML = list.length ? list.map(c => `
+        <a class="car-card" href="/car.html?id=${c.id}">
+          <img src="${c.image_url}" alt="">
+          <div class="car-info">
+            <div>
+              ${c.badge ? `<span class="badge">${c.badge}</span>` : ''}
+              <span class="badge" style="${c.duty_status === 'Duty Paid' ? 'background:#dcfce7;color:#166534;' : 'background:#fef3c7;color:#92400e;'}">${c.duty_status}</span>
+            </div>
+            <div class="car-title">${c.year} ${c.make} ${c.model}</div>
+            <div class="car-specs">${c.stock_id} · ${c.mileage_km.toLocaleString()} km · ${c.fuel} · ${c.transmission}</div>
+            <div>
+              <span class="price-usd">$${Number(c.price_usd).toLocaleString()}</span>
+              <span class="price-ugx">≈ UGX ${Number(c.price_ugx).toLocaleString()}</span>
+            </div>
+          </div>
+        </a>`).join('') : '<p style="text-align:center;color:#777;padding:30px;">No cars match your filters.</p>';
+    }
+
+    async function init() {
+      const res = await fetch('/api/cars');
+      allCars = await res.json();
+
+      const makes = [...new Set(allCars.map(c => c.make))].sort();
+      const bodies = [...new Set(allCars.map(c => c.body_type))].sort();
+
+      document.getElementById('fMake').innerHTML = '<option value="">All Makes</option>' + makes.map(m => `<option value="${m}">${m}</option>`).join('');
+      document.getElementById('fBody').innerHTML = '<option value="">All Body Types</option>' + bodies.map(b => `<option value="${b}">${b}</option>`).join('');
+
+      // Pre-fill from URL params
+      const q = new URLSearchParams(window.location.search);
+      const setVal = (id, param) => { if (q.get(param)) document.getElementById(id).value = q.get(param); };
+      setVal('fSearch','search'); setVal('fMake','make'); setVal('fBody','body_type');
+      setVal('fMinPrice','min_price'); setVal('fMaxPrice','max_price');
+      setVal('fFuel','fuel'); setVal('fDuty','duty_status');
+      setVal('fMinYear','min_year'); setVal('fMaxMileage','max_mileage');
+
+      fetchCars(q);
+    }
+    init();
+  </script>
+</body>
+</html>
