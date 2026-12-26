@@ -107,7 +107,7 @@ async function initDb() {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
     for (const c of cars) {
-      await ins.run([...c.slice(0, 16), new Date().toISOString()]);
+      await ins.run([...c, new Date().toISOString()]);
     }
     console.log('[seed] cars inserted:', cars.length);
   }
