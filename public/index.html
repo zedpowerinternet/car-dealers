@@ -106,6 +106,16 @@
       <div class="browse-item" onclick="goPrice(20000,50000)"><strong>$20,000+</strong><span>Premium & heavy duty</span></div>
     </div>
 
+    
+    <div class="red-head">Browse By Category</div>
+    <div class="grid-2" id="categoryGrid"></div>
+
+    <div class="red-head">Browse By Inventory Location</div>
+    <div class="grid-2" id="locationGrid"></div>
+
+    <h2>Top Viewed Models</h2>
+    <div id="topModelsList">Loading top models...</div>
+
     <h2>Mission, Vision & Why Choose Us</h2>
     <div class="mv-card">
       <h3>Our Mission</h3>
@@ -258,6 +268,38 @@
           </div>
         </a>
       `).join('') + `<a href="/cars.html" style="display:block;text-align:center;background:#1e293b;color:#fff;padding:11px;border-radius:20px;text-decoration:none;font-weight:700;font-size:0.85rem;">View All Stock (${allCars.length} cars) →</a>`;
+
+      
+      const cats = {
+        "Hybrid": allCars.filter(c => c.fuel === "Hybrid").length,
+        "Diesel": allCars.filter(c => c.fuel === "Diesel").length,
+        "Petrol": allCars.filter(c => c.fuel === "Petrol").length,
+        "4WD": allCars.filter(c => c.drive === "4WD").length,
+        "2WD": allCars.filter(c => c.drive === "2WD").length,
+        "Automatic": allCars.filter(c => c.transmission === "Automatic").length,
+        "Manual": allCars.filter(c => c.transmission === "Manual").length
+      };
+      document.getElementById("categoryGrid").innerHTML = Object.entries(cats).map(([k, v]) =>
+        `<div class="browse-item" onclick="window.location.href='/cars.html?search=' + encodeURIComponent('${k}')"><strong>${k}</strong><span>${v} cars</span></div>`
+      ).join("");
+
+      const locs = {};
+      allCars.forEach(c => { locs[c.location] = (locs[c.location] || 0) + 1; });
+      document.getElementById("locationGrid").innerHTML = Object.entries(locs).map(([k, v]) =>
+        `<div class="browse-item" onclick="window.location.href='/cars.html'"><strong>${k}</strong><span>${v} cars</span></div>`
+      ).join("");
+
+      const top = [...allCars].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 5);
+      document.getElementById("topModelsList").innerHTML = top.map(c => `
+        <a class="car-card" href="/car.html?id=${c.id}" style="display:flex;gap:10px;padding:10px;">
+          <img src="${c.image_url}" style="width:105px;height:80px;object-fit:cover;border-radius:8px;" alt="">
+          <div>
+            <div style="font-size:0.7rem;font-weight:800;color:#e60012;">${c.make.toUpperCase()}</div>
+            <div style="font-weight:800;font-size:0.9rem;">${c.model} <span style="font-weight:500;color:#777;font-size:0.78rem;">(${c.views || 0} views)</span></div>
+            <div style="font-size:0.76rem;color:#666;">${c.year} · ${c.mileage_km.toLocaleString()} km</div>
+          </div>
+        </a>
+      `).join("");
 
       document.getElementById('reviewsList').innerHTML = reviews.map(r => `
         <div class="review-card">
