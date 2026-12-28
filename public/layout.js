@@ -32,8 +32,7 @@
       <a href="/about.html" style="display:block;padding:12px 16px;text-decoration:none;color:#111;border-bottom:1px solid #f0f0f0;font-weight:600;">🏢 About Us</a>
       <a href="/faq.html" style="display:block;padding:12px 16px;text-decoration:none;color:#111;border-bottom:1px solid #f0f0f0;font-weight:600;">❓ FAQ</a>
       <a href="/contact.html" style="display:block;padding:12px 16px;text-decoration:none;color:#111;border-bottom:1px solid #f0f0f0;font-weight:600;">📞 Contact Us</a>
-      <a href="/admin.html" style="display:block;padding:12px 16px;text-decoration:none;color:#111;border-bottom:1px solid #f0f0f0;font-weight:600;">⚙️ Admin Panel</a>
-    </div>
+      </div>
     <div style="padding:14px 16px;font-size:0.78rem;color:#6b7280;">
       📍 Kampala, Uganda<br>
       📞 WhatsApp: <a href="https://wa.me/${WA}" style="color:#e60012;font-weight:700;">+256769634226</a>
