@@ -90,3 +90,53 @@
   `;
   document.body.appendChild(footer);
 })();
+
+(function () {
+  if (localStorage.getItem('lead_popup_dismissed') === '1') return;
+  setTimeout(() => {
+    const box = document.createElement('div');
+    box.id = 'leadPopup';
+    box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;';
+    box.innerHTML = `
+      <div style="background:#fff;border-radius:14px;max-width:420px;width:100%;padding:18px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+        <button onclick="closeLeadPopup()" style="position:absolute;top:8px;right:12px;background:none;border:none;font-size:1.2rem;cursor:pointer;">✕</button>
+        <div style="font-size:0.7rem;font-weight:800;color:#e60012;text-transform:uppercase;margin-bottom:4px;">Free Checklist</div>
+        <h3 style="font-size:1.05rem;margin-bottom:6px;color:#0f172a;">How to Buy a Used Car in Uganda Without Losing Money</h3>
+        <p style="font-size:0.8rem;color:#475569;margin-bottom:10px;">Enter your email to unlock our 5-point URA duty & inspection checklist — free.</p>
+        <input id="lpName" placeholder="Your Name (optional)" style="width:100%;padding:9px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.84rem;margin-bottom:6px;">
+        <input id="lpEmail" type="email" placeholder="Your Email *" style="width:100%;padding:9px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.84rem;margin-bottom:6px;">
+        <input id="lpPhone" placeholder="WhatsApp / Phone (optional)" style="width:100%;padding:9px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.84rem;margin-bottom:10px;">
+        <button onclick="submitLeadPopup()" style="width:100%;background:#e60012;color:#fff;border:none;padding:11px;border-radius:22px;font-weight:800;cursor:pointer;">Unlock Free Checklist</button>
+        <div id="lpMsg" style="font-size:0.78rem;margin-top:8px;color:#166534;"></div>
+      </div>`;
+    document.body.appendChild(box);
+
+    window.closeLeadPopup = function () {
+      localStorage.setItem('lead_popup_dismissed', '1');
+      box.remove();
+    };
+
+    window.submitLeadPopup = async function () {
+      const name = document.getElementById('lpName').value.trim();
+      const email = document.getElementById('lpEmail').value.trim();
+      const phone = document.getElementById('lpPhone').value.trim();
+      if (!email) { alert('Enter your email'); return; }
+      try {
+        const res = await fetch('https://lead-newsletter.onrender.com/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, phone, source: 'car-dealers-popup', magnet_id: 1 })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          localStorage.setItem('lead_popup_dismissed', '1');
+          document.getElementById('lpMsg').innerHTML = `✅ <strong>Unlocked!</strong> Check your WhatsApp or <a href="${data.whatsapp_url}" target="_blank" style="color:#e60012;font-weight:700;">tap here to confirm</a>.`;
+        } else {
+          document.getElementById('lpMsg').textContent = data.error || 'Failed';
+        }
+      } catch (e) {
+        document.getElementById('lpMsg').textContent = 'Network error — try again';
+      }
+    };
+  }, 5000);
+})();
